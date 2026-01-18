@@ -1,0 +1,128 @@
+/* Evita que el usuario seleccione texto o haga azul la pantalla al tocar */
+* {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #2a7a2e; 
+    margin: 0;
+    padding: 10px;
+    overflow-x: hidden; /* Evita movimientos laterales */
+}
+
+.header h1 { color: white; margin: 10px 0; font-size: 1.5rem; }
+#escudo-sar { width: 80px; margin-top: 10px; }
+
+.green-panel {
+    background-color: #144d17; 
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+}
+
+.green-panel input {
+    padding: 15px;
+    width: 100%;
+    border-radius: 8px;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.level-selector { display: grid; gap: 10px; }
+
+.btn-level {
+    background-color: #388e3c;
+    color: white;
+    border: 2px solid white;
+    padding: 15px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* Ajuste del Tablero para móvil */
+.game-board {
+    display: grid;
+    /* Ajusta automáticamente las columnas para que siempre quepan */
+    grid-template-columns: repeat(4, 1fr); 
+    gap: 8px;
+    width: 95vw;
+    max-width: 500px;
+    margin: 15px auto;
+}
+
+/* Si es nivel difícil, ponemos 5 columnas pequeñas */
+.game-board.diff-15 {
+    grid-template-columns: repeat(5, 1fr);
+}
+
+.stats-bar {
+    background: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    width: 90%;
+    font-weight: bold;
+}
+
+.card {
+    aspect-ratio: 3/4;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+}
+
+.card.flipped { transform: rotateY(180deg); }
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 6px;
+}
+
+.card-back {
+    background-color: #0d360f;
+    border: 2px solid #ffffff55;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.card-front { transform: rotateY(180deg); }
+.card-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+
+.btn-exit { 
+    background: #d32f2f; 
+    color: white; 
+    border: none; 
+    padding: 12px 25px; 
+    border-radius: 30px; 
+    font-weight: bold;
+}
+
+.ranking-container {
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 300px;
+}
+
+table { width: 100%; }
+td { padding: 8px; border-bottom: 1px solid #ddd; }

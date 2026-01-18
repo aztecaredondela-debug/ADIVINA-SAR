@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Memoria SAR Mobile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="header">
+        <img src="logo.png" id="escudo-sar" alt="Escudo SAR">
+        <h1>Memoria SAR</h1>
+    </div>
+
+    <div id="login-screen" class="green-panel">
+        <h2>Registro</h2>
+        <input type="text" id="player-name" placeholder="Tu nombre...">
+        
+        <div class="level-selector">
+            <p>Nivel de dificultad:</p>
+            <button onclick="setDifficulty(6)" class="btn-level">Fácil (12)</button>
+            <button onclick="setDifficulty(10)" class="btn-level">Normal (20)</button>
+            <button onclick="setDifficulty(15)" class="btn-level">Difícil (30)</button>
+        </div>
+    </div>
+
+    <div id="game-screen" style="display: none;">
+        <div class="stats-bar">
+            <span>👤 <strong id="display-name"></strong></span>
+            <span>Moves: <strong id="move-count">0</strong></span>
+        </div>
+        
+        <div id="game-board" class="game-board"></div>
+        
+        <div class="controls">
+            <button onclick="location.reload()" class="btn-exit">Menú Principal</button>
+        </div>
+    </div>
+
+    <div class="ranking-container">
+        <h3>🏆 TOP 5</h3>
+        <table id="ranking-table">
+            <tbody id="ranking-body"></tbody>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
